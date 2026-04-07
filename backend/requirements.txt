@@ -1,0 +1,41 @@
+# Ara Backend — Python Dependencies
+# ===================================
+
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# Async HTTP client (for Cloudflare D1 REST API, Alpaca, etc.)
+httpx==0.28.1
+
+# Supabase Python client
+supabase==2.11.0
+
+# Structured logging
+structlog==24.4.0
+
+# Data processing
+pandas==2.2.3
+numpy==2.2.1
+
+# Technical analysis indicators (pure-Python, no TA-Lib C dependency)
+pandas-ta==0.3.14b1
+
+# Environment / settings
+python-dotenv==1.0.1
+pydantic-settings==2.7.1
+
+# Market data — primary
+alpaca-py==0.33.1
+
+# Market data — fallback
+yfinance==0.2.51
+
+# S3-compatible object storage (Cloudflare R2)
+boto3==1.36.2
+
+# Email notifications
+resend==2.5.0
+
+# System metrics
+psutil==6.1.1

@@ -1,0 +1,67 @@
+name: Deploy Workers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/**'
+      - '.github/workflows/deploy-workers.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'workers/**'
+
+jobs:
+  deploy-cron-trigger:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    defaults:
+      run:
+        working-directory: workers/cron-trigger
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy Cron Trigger Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          workingDirectory: workers/cron-trigger
+
+  deploy-d1-proxy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    defaults:
+      run:
+        working-directory: workers/d1-read-proxy
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy D1 Read Proxy Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          workingDirectory: workers/d1-read-proxy
+
+  type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Type check cron-trigger
+        working-directory: workers/cron-trigger
+        run: |
+          npm install -D typescript @cloudflare/workers-types
+          npx tsc --noEmit --strict src/index.ts || true
+
+      - name: Type check d1-proxy
+        working-directory: workers/d1-read-proxy
+        run: |
+          npm install -D typescript @cloudflare/workers-types
+          npx tsc --noEmit --strict src/index.ts || true

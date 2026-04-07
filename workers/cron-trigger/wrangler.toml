@@ -1,0 +1,19 @@
+name = "ara-cron-trigger"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+
+# Cron triggers — market hours only (UTC offsets for ET)
+# US Eastern: UTC-5 (EST) or UTC-4 (EDT)
+# 9:25 AM - 4:05 PM ET = 13:25 - 20:05 UTC (EST) or 13:25 - 20:05 UTC (EDT)
+# We use a broad window and check exact market hours in the Worker code
+[triggers]
+crons = [
+  "*/5 13-21 * * 1-5"  # Every 5 min, 13:00-21:59 UTC, Mon-Fri (covers both EST and EDT market hours)
+]
+
+[vars]
+RENDER_BACKEND_URL = "https://ara-backend.onrender.com"
+ENVIRONMENT = "production"
+
+# Secrets (set via `wrangler secret put`):
+# API_SECRET_KEY — shared secret for authenticating with Render backend
